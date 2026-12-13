@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nivaryx · Partenaires de vente</title>
+<meta name="claude:search" content="Site vitrine d'une agence de vente québécoise : des vendeurs autonomes formés vendent les produits d'entreprises partenaires, payés seulement à la commission. Page d'accueil bleu nuit et or avec logo, avantages, étapes, profil d'entreprise idéale, section recrutement de vendeurs et contact par courriel.">
+<meta name="description" content="Nivaryx, agence de vente québécoise : nos vendeurs autonomes formés vendent votre produit ou service. Vous payez seulement une commission sur les ventes conclues.">
+<link rel="icon" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--nuit:#0a1633;--nuit2:#0f2049;--or:#d4a84b;--or2:#f1d38a;--bg:light-dark(#f7f4ee,#0a1633);--ink:light-dark(#14213d,#eef1f8);--doux:light-dark(#4a5672,#b6c0d8);--carte:light-dark(#ffffff,#10224f);--trait:light-dark(#e3ddd0,#22356a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+.in{max-width:1240px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:var(--nuit);color:#fff;border-bottom:1px solid #1d2f63}
+header .in{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Cinzel,serif;font-weight:700;letter-spacing:.08em;color:var(--or2);font-size:20px}
+.marque img{width:34px;height:34px;border-radius:6px}
+nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;color:#dfe5f3;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:#18295a;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--or);color:#0a1633;font-weight:600;text-decoration:none;border:2px solid var(--or)}
+.btn:hover{background:var(--or2);border-color:var(--or2)}
+.btn.vide{background:transparent;color:var(--or2)}
+.btn.vide:hover{background:#18295a}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+.hero{background:radial-gradient(120% 90% at 70% 40%,#13285c 0%,var(--nuit) 60%);color:#fff}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero p{color:#cdd6ea;font-size:18px}
+.hero h1{color:#fff}
+.hero h1 span{color:var(--or2)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero figure{margin:0}
+.scene3d{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45);background:#06142f}
+.scene3d img,.scene3d video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.scene3d video{opacity:0;transition:opacity .8s}.scene3d{transition:transform .25s ease-out}
+.scene3d.pret video{opacity:1}
+@media(prefers-reduced-motion:reduce){.scene3d,.scene3d video{transition:none}}
+section{padding:72px 0}
+.intro{color:var(--doux);font-size:18px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:28px}
+.carte{background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:22px}
+.carte p{margin:0;color:var(--doux)}
+.carte h3{color:var(--ink)}
+.etapes{counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px;margin:28px 0 0;padding:0;list-style:none}
+.etapes li{counter-increment:e;border-top:3px solid var(--or);padding-top:16px}
+.etapes li::before{content:counter(e);font-family:Cinzel,serif;font-size:40px;color:var(--or);display:block;line-height:1}
+.etapes p{color:var(--doux);margin:0}
+.bande{background:var(--nuit);color:#fff}
+.bande p,.bande li{color:#cdd6ea}
+.bande h2,.bande h3{color:#fff}
+.deux{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px}
+ul.coches{list-style:none;padding:0;margin:0}
+ul.coches li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--trait)}
+.bande ul.coches li{border-color:#1d2f63}
+ul.coches li::before{content:"";position:absolute;left:4px;top:15px;width:12px;height:7px;border-left:2px solid var(--or);border-bottom:2px solid var(--or);transform:rotate(-45deg)}
+.note{font-size:14px;color:var(--doux)}
+.contact{text-align:center}
+.contact p{margin-inline:auto}
+.courriel{font-family:Cinzel,serif;font-size:clamp(24px,4vw,36px);color:var(--or);text-decoration:none;word-break:break-word}
+footer{background:#071028;color:#aeb8d0;font-size:14px;padding:36px 0}
+footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+footer h3{color:#fff;font-size:16px}
+footer p{margin:0 0 .6em}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero figure{order:-1}nav a{padding:10px 8px}}
+/* ---- Film POV qui avance avec le défilement ---- */
+.film{position:relative;height:460vh;padding:0;background:#050b1c;color:#fff}
+.film-colle{position:sticky;top:64px;height:calc(100vh - 64px);overflow:hidden}
+.film-fond,.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
+.film-video{opacity:0;transition:opacity .6s}.film.video-ok .film-video{opacity:1}
+.film-voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,28,.82) 0%,rgba(5,11,28,.35) 45%,rgba(5,11,28,0) 70%),linear-gradient(0deg,rgba(5,11,28,.6),rgba(5,11,28,0) 35%)}
+.pop{position:absolute;opacity:0;transform:scale(.6) translateY(30px);transition:opacity .35s ease,transform .55s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
+.pop.vu{opacity:1;transform:none;pointer-events:auto}
+.pop-intro{left:max(20px,calc((100% - 1240px)/2 + 20px));top:50%;translate:0 -50%;max-width:560px;transform:translateY(30px)}
+.pop-intro.vu{transform:none}
+.pop-intro p{color:#cdd6ea;font-size:18px}
+.pop-intro h1 span{color:var(--or2)}
+.pop-carte{right:max(20px,calc((100% - 1240px)/2 + 20px));bottom:12%;width:min(420px,calc(100% - 40px));background:rgba(10,22,51,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(241,211,138,.45);border-radius:18px;padding:26px 26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pop-carte .etiq{display:inline-block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--or2);margin-bottom:8px}
+.pop-carte h2{font-size:clamp(26px,3vw,34px);margin-bottom:.35em}
+.pop-carte p{color:#cdd6ea;margin-bottom:16px}
+.defiler{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#cdd6ea;transition:opacity .4s}
+.defiler::after{content:"";display:block;width:2px;height:28px;margin:8px auto 0;background:linear-gradient(var(--or2),transparent);animation:glisse 1.6s infinite}
+@keyframes glisse{0%{transform:translateY(-6px);opacity:0}50%{opacity:1}100%{transform:translateY(8px);opacity:0}}
+.film.plus-loin .defiler{opacity:0}
+/* Version légère : cellulaire, « réduire les animations », économie de données */
+.film.statique{height:auto}
+.film.statique .film-colle{position:relative;top:0;height:auto;min-height:70vh;padding:48px 20px;display:grid;gap:20px;align-content:end}
+.film.statique .pop{position:relative;inset:auto;translate:none;opacity:1;transform:none;pointer-events:auto;width:auto;max-width:560px}
+.film.statique .defiler{display:none}
+@media(prefers-reduced-motion:reduce){.pop,.film-video{transition:none}.defiler::after{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="in">
+    <!-- Emplacement du logo de Sara : déposer images/logo-sara.png (fond transparent, environ 200 x 200). Sans ce fichier, l'icône actuelle s'affiche. -->
+    <a class="marque" href="#accueil"><img src="images/logo-sara.png" alt="" onerror="this.onerror=null;this.src='images/favicon.png'">NIVARYX</a>
+    <nav aria-label="Navigation principale">
+      <a href="#entreprises">Entreprises</a>
+      <a href="#fonctionnement">Fonctionnement</a>
+      <a href="#vendeurs">Vendeurs</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- Film POV : entrée dans les bureaux Nivaryx, Léa à l'accueil, les vendeurs, puis le bureau.
+     La vidéo (videos/film-nivaryx.mp4) avance avec le défilement. Sans elle, l'image fixe s'affiche. -->
+<section class="film" id="accueil" aria-label="Visite des bureaux Nivaryx">
+  <div class="film-colle">
+    <img class="film-fond" src="images/hero-3d.jpg" width="1600" height="1000" alt="Bureaux Nivaryx : hall d'accueil chic avec le logo doré au mur">
+    <video class="film-video" muted playsinline preload="auto" aria-hidden="true"></video>
+    <div class="film-voile"></div>
+
+    <div class="pop pop-intro" data-de="0" data-a=".24">
+      <h1>Votre force de vente, <span>payée seulement au résultat</span></h1>
+      <p>Nivaryx est une agence de vente québécoise. Nos vendeurs autonomes, formés et suivis, vendent votre produit ou service. Vous ne payez qu'une commission sur les ventes conclues, sans salaire ni coût fixe.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:info@nivaryx.com?subject=Mandat%20de%20vente">Parler d'un mandat</a>
+        <a class="btn vide" href="#vendeurs">Devenir vendeur</a>
+      </div>
+    </div>
+
+    <div class="pop pop-carte" data-de=".42" data-a=".68">
+      <span class="etiq">Rejoins l'équipe</span>
+      <h2>Devenir vendeur</h2>
+      <p>Ton horaire, à distance, payé à la commission. Formation complète avant ton premier appel.</p>
+      <a class="btn" href="#vendeurs">Je veux vendre</a>
+    </div>
+
+    <div class="pop pop-carte" data-de=".82" data-a="1.01">
+      <span class="etiq">Pour les entreprises</span>
+      <h2>Devenir partenaire Nivaryx</h2>
+      <p>Une équipe de vente formée pour votre produit. Vous payez seulement sur les ventes conclues.</p>
+      <a class="btn" href="mailto:info@nivaryx.com?subject=Devenir%20partenaire">Devenir partenaire</a>
+    </div>
+
+    <div class="defiler" aria-hidden="true">Défiler</div>
+  </div>
+</section>
+
+<section id="entreprises">
+  <div class="in">
+    <h2>Pour les entreprises</h2>
+    <p class="intro">Vous avez un produit qui se vend bien, mais pas assez de temps ou de vendeurs pour aller chercher plus de clients ? On ajoute de la capacité de vente sans que vous ayez à embaucher.</p>
+    <div class="grille" id="avantages"></div>
+  </div>
+</section>
+
+<section id="fonctionnement" class="bande">
+  <div class="in">
+    <h2>Comment ça fonctionne</h2>
+    <ol class="etapes" id="etapes"></ol>
+  </div>
+</section>
+
+<section>
+  <div class="in deux">
+    <div>
+      <h2>Le partenaire idéal</h2>
+      <p class="intro">On choisit nos mandats avec soin, pour protéger votre réputation et celle de nos vendeurs.</p>
+    </div>
+    <ul class="coches" id="ideal"></ul>
+  </div>
+</section>
+
+<section id="vendeurs" class="bande">
+  <div class="in deux">
+    <div>
+      <h2>Devenir vendeur autonome</h2>
+      <p>Tu aimes convaincre et tu veux gérer ton horaire ? Chez Nivaryx, tu vends les produits d'entreprises partenaires, à distance, comme travailleur autonome rémunéré à la commission.</p>
+      <div class="actions"><a class="btn" href="mailto:info@nivaryx.com?subject=Candidature%20vendeur">Envoyer ma candidature</a></div>
+    </div>
+    <ul class="coches" id="vendeur"></ul>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="in">
+    <h2>Parlons de vos ventes</h2>
+    <p class="intro">Un mandat à confier, une question ou une candidature : écrivez-nous, on répond rapidement.</p>
+    <a class="courriel" href="mailto:info@nivaryx.com">info@nivaryx.com</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <div>
+      <h3>Nivaryx</h3>
+      <p>Partenaires de vente · Québec</p>
+      <p>© <span id="an">2026</span> Nivaryx</p>
+    </div>
+    <div id="confidentialite">
+      <h3>Confidentialité</h3>
+      <p>Ce site n'utilise aucun témoin (cookie) ni outil de suivi, et ne recueille aucune donnée. Si vous nous écrivez, vos renseignements servent seulement à vous répondre et ne sont jamais vendus.</p>
+      <p>Responsable de la protection des renseignements personnels : <a href="mailto:info@nivaryx.com">info@nivaryx.com</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const avantages = [
+    ["Sans embauche", "Aucun salaire, aucun avantage social, aucune gestion de personnel à prévoir."],
+    ["Payé au résultat", "Une commission sur les ventes conclues seulement. Zéro coût fixe."],
+    ["Vendeurs formés", "Prospection, découverte des besoins, objections, conclusion et conformité aux lois du Québec."],
+    ["Suivi chiffré", "Un rapport régulier de votre mandat : appels, rendez-vous et ventes."],
+    ["Image protégée", "Nos vendeurs vendent à vos prix et conditions, rien d'autre."],
+    ["Retour terrain", "Les objections et questions de vos clients vous sont transmises pour améliorer votre offre."]
+  ];
+  const etapes = [
+    ["On se rencontre", "20 minutes pour comprendre votre produit, vos clients et vos objectifs."],
+    ["On bâtit la fiche", "Prix, conditions, arguments et commission : tout est écrit et approuvé par vous."],
+    ["On forme l'équipe", "Nos vendeurs apprennent votre offre avant de parler à un seul client."],
+    ["On vend et on rend compte", "Vous recevez les ventes et un suivi chiffré. Vous payez la commission après le paiement du client."]
+  ];
+  const ideal = [
+    "PME québécoise avec un produit ou un service déjà éprouvé",
+    "Une marge qui permet une commission motivante",
+    "Une vente qui se fait bien par téléphone, en visio ou en rencontre",
+    "La capacité de livrer rapidement les ventes supplémentaires",
+    "Un dirigeant ouvert à la vente externe et disponible pour nos questions"
+  ];
+  const vendeur = [
+    "Tu choisis ton horaire et tu travailles à distance",
+    "Formation complète avant ton premier appel",
+    "Des produits d'entreprises sérieuses, déjà éprouvés",
+    "Une commission claire, écrite dans la fiche de chaque mandat",
+    "Une équipe et un suivi pour t'aider à progresser"
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("avantages").innerHTML = avantages.map(([t, d]) => `<div class="carte"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join("");
+  document.getElementById("etapes").innerHTML = etapes.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("");
+  document.getElementById("ideal").innerHTML = ideal.map(t => `<li>${esc(t)}</li>`).join("");
+  document.getElementById("vendeur").innerHTML = vendeur.map(t => `<li>${esc(t)}</li>`).join("");
+  document.getElementById("an").textContent = new Date().getFullYear();
+}
+</script>
+<script>
+// Film POV qui avance avec le défilement (« scroll flow »). Les cartes « Devenir vendeur » et
+// « Devenir partenaire Nivaryx » surgissent à leur moment. Version légère : cellulaire,
+// « réduire les animations » ou économie de données → image fixe et cartes empilées.
+(() => {
+  const film = document.querySelector(".film");
+  const fond = film.querySelector(".film-fond");
+  const v = film.querySelector(".film-video");
+  const pops = [...film.querySelectorAll(".pop")];
+  const leger = matchMedia("(max-width: 700px)").matches
+    || matchMedia("(prefers-reduced-motion: reduce)").matches
+    || (navigator.connection && navigator.connection.saveData);
+  if (leger) { film.classList.add("statique"); v.remove(); return; }
+
+  let videoOk = false, cible = 0, actuel = 0;
+  v.addEventListener("loadedmetadata", () => { videoOk = v.duration > 0; film.classList.toggle("video-ok", videoOk); maj(); }, { once: true });
+  v.addEventListener("error", () => v.remove());
+  v.src = "videos/film-nivaryx.mp4";
+
+  function progres() {
+    const haut = film.getBoundingClientRect().top - 64;
+    const course = film.offsetHeight - (innerHeight - 64);
+    return Math.min(1, Math.max(0, -haut / course));
+  }
+  function maj() {
+    const p = progres();
+    for (const el of pops) el.classList.toggle("vu", p >= +el.dataset.de && p < +el.dataset.a);
+    film.classList.toggle("plus-loin", p > 0.03);
+    if (videoOk) cible = p * (v.duration - 0.05);
+    else fond.style.transform = `scale(${1 + p * 0.35}) translateX(${-p * 8}%)`; // marche simulée sur l'image
+  }
+  // Avance douce de la vidéo vers la position du défilement
+  (function boucle() {
+    if (videoOk && Math.abs(cible - actuel) > 0.01) {
+      actuel += (cible - actuel) * 0.18;
+      v.currentTime = actuel;
+    }
+    requestAnimationFrame(boucle);
+  })();
+  addEventListener("scroll", maj, { passive: true });
+  addEventListener("resize", maj);
+  maj();
+})();
+</script>
+</body>
+</html>
