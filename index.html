@@ -120,7 +120,7 @@ footer p{margin:0 0 .6em}
 <section class="film" id="accueil" aria-label="Visite des bureaux Nivaryx">
   <div class="film-colle">
     <img class="film-fond" src="images/film-affiche.jpg" width="1600" height="900" alt="Hall d'accueil Nivaryx : la réceptionniste salue derrière un comptoir de marbre, devant le logo doré sur un mur bleu nuit">
-    <video class="film-video" muted playsinline preload="auto" aria-hidden="true"></video>
+    <canvas class="film-video" aria-hidden="true"></canvas>
     <div class="film-voile"></div>
 
     <div class="pop pop-intro" data-de="0" data-a=".24">
@@ -262,10 +262,49 @@ footer p{margin:0 0 .6em}
     || (navigator.connection && navigator.connection.saveData);
   if (leger) { film.classList.add("statique"); v.remove(); return; }
 
-  let videoOk = false, cible = 0, actuel = 0;
-  v.addEventListener("loadedmetadata", () => { videoOk = v.duration > 0; film.classList.toggle("video-ok", videoOk); maj(); }, { once: true });
-  v.addEventListener("error", () => v.remove());
-  v.src = "videos/film-nivaryx.mp4";
+  // Le film est une suite d'images (images/film/f0001.webp…) dessinées sur un canevas : bien plus fluide
+  // que de déplacer une vidéo. On charge d'abord une image sur 8, puis on remplit les trous.
+  const ctx = v.getContext("2d");
+  const imgs = [];
+  let videoOk = false, cible = 0, actuel = 0, dessinee = -1, n = 0;
+  function taille() {
+    const r = v.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    v.width = Math.round(r.width * d); v.height = Math.round(r.height * d); dessinee = -1;
+  }
+  function proche(i) {  // image chargée la plus proche de i
+    for (let k = 0; k < n; k++) {
+      if (imgs[i - k] && imgs[i - k].complete && imgs[i - k].naturalWidth) return imgs[i - k];
+      if (imgs[i + k] && imgs[i + k].complete && imgs[i + k].naturalWidth) return imgs[i + k];
+    }
+  }
+  function dessiner(i) {
+    const im = proche(i); if (!im) return;
+    const s = Math.max(v.width / im.naturalWidth, v.height / im.naturalHeight);  // comme object-fit: cover
+    const w = im.naturalWidth * s, h = im.naturalHeight * s;
+    ctx.drawImage(im, (v.width - w) / 2, (v.height - h) / 2, w, h);
+    dessinee = i;
+  }
+  fetch("images/film/compte.txt").then(r => r.ok ? r.text() : Promise.reject()).then(t => {
+    n = parseInt(t, 10); if (!(n > 1)) return;
+    taille();
+    const ordre = [];
+    for (let pas = 8; pas >= 1; pas = pas >> 1) for (let i = 0; i < n; i += pas) if (!ordre.includes(i)) ordre.push(i);
+    let suivant = 0;
+    const charger = () => {
+      if (suivant >= ordre.length) return;
+      const i = ordre[suivant++], im = new Image();
+      im.decoding = "async";
+      im.onload = () => {
+        if (!videoOk && i === 0) { videoOk = true; film.classList.add("video-ok"); maj(); }
+        if (Math.abs(i - Math.round(actuel)) < 8) dessinee = -1;
+        charger();
+      };
+      im.onerror = charger;
+      im.src = `images/film/f${String(i + 1).padStart(4, "0")}.webp`;
+      imgs[i] = im;
+    };
+    for (let k = 0; k < 6; k++) charger();  // 6 téléchargements en parallèle
+  }).catch(() => v.remove());
 
   function progres() {
     const haut = film.getBoundingClientRect().top - 64;
@@ -276,19 +315,20 @@ footer p{margin:0 0 .6em}
     const p = progres();
     for (const el of pops) el.classList.toggle("vu", p >= +el.dataset.de && p < +el.dataset.a);
     film.classList.toggle("plus-loin", p > 0.03);
-    if (videoOk) cible = p * (v.duration - 0.05);
+    if (videoOk) cible = p * (n - 1);
     else fond.style.transform = `scale(${1 + p * 0.35}) translateX(${-p * 8}%)`; // marche simulée sur l'image
   }
-  // Avance douce de la vidéo vers la position du défilement
+  // Avance douce du film vers la position du défilement
   (function boucle() {
-    if (videoOk && Math.abs(cible - actuel) > 0.01) {
-      actuel += (cible - actuel) * 0.18;
-      v.currentTime = actuel;
+    if (videoOk) {
+      actuel += (cible - actuel) * 0.15;
+      const i = Math.round(actuel);
+      if (i !== dessinee) dessiner(i);
     }
     requestAnimationFrame(boucle);
   })();
   addEventListener("scroll", maj, { passive: true });
-  addEventListener("resize", maj);
+  addEventListener("resize", () => { if (n) taille(); maj(); });
   maj();
 })();
 </script>
