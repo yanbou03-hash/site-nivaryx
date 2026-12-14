@@ -104,7 +104,7 @@ footer p{margin:0 0 .6em}
 .film-scene{position:absolute;inset:0;transform-origin:0 0}
 .film-ecran{position:absolute;opacity:0;background:radial-gradient(ellipse 85% 75% at 50% 42%,#13285c 0%,#0a1838 55%,#071028 100%);overflow:hidden;clip-path:polygon(2.4% .3%,97.5% .8%,100% 100%,0 100%)}
 /* L'écran est vu un peu en perspective : plus large en bas qu'en haut (coins mesurés sur la dernière image) */
-.film-ecran>div{position:absolute;inset:0;opacity:0;filter:blur(calc(var(--reel,1) * .45px)) saturate(.92)}
+.film-ecran>div{position:absolute;inset:0;opacity:0;pointer-events:none;filter:blur(calc(var(--reel,1) * .45px)) saturate(.92)}
 /* Effets « vrai écran » : reflet de la fenêtre, coins plus sombres, ombre du cadre. Ils s'effacent pendant la plongée. */
 /* Lueur bleue de l'écran allumé sur le cadre et le clavier */
 .film-lueur{position:absolute;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(70,110,210,.32),rgba(70,110,210,.12) 60%,transparent)}
@@ -431,37 +431,18 @@ footer p{margin:0 0 .6em}
   // La carte « Devenir partenaire » quitte le film pour s'afficher dans l'écran
   const carteP = film.querySelector(".pop-partenaire");
   coucheP.innerHTML = carteP.innerHTML; carteP.remove(); pops = pops.filter(el => el !== carteP);
-  // Le bouton de l'écran fait défiler tranquillement la suite (logo, plongée) jusqu'aux chiffres plus bas
-  const btnP = coucheP.querySelector(".btn");
-  btnP.href = "#chiffres";
-  btnP.addEventListener("click", ev => {
-    ev.preventDefault();
-    const chiffres = document.getElementById("chiffres");
-    const depart = scrollY, cibleY = chiffres.getBoundingClientRect().top + scrollY - innerHeight * 0.3;
-    const duree = 6500, t0 = performance.now(), html = document.documentElement;
-    html.style.scrollBehavior = "auto";
-    const lisse = x => (1 - Math.cos(Math.PI * x)) / 2;  // départ et arrivée en douceur, vitesse régulière au milieu
-    let arret = false;
-    const stop = () => { arret = true; };
-    addEventListener("wheel", stop, { once: true, passive: true });
-    addEventListener("touchstart", stop, { once: true, passive: true });
-    (function pas(t) {
-      const x = Math.min(1, (t - t0) / duree);
-      if (arret) { html.style.scrollBehavior = ""; return; }
-      scrollTo(0, depart + (cibleY - depart) * lisse(x));
-      if (x < 1) requestAnimationFrame(pas); else html.style.scrollBehavior = "";
-    })(t0);
-  });
   const ECRAN = { x: 413 / 1280, y: 219.5 / 720, w: 459 / 1280, h: 264.5 / 720 };  // cadre de l'écran dans l'image (1280 × 720), mesuré au pixel
   const borne = x => Math.min(1, Math.max(0, x));
   const doux = x => x * x * (3 - 2 * x);
   function zoom(z) {  // 0 → 1 : on s'approche un peu (carte lisible), pause, puis plongée complète
     // carte (0 → 0,38), logo dans l'écran (0,38 → 0,55), plongée jusqu'au logo plein écran (0,55 → 0,8),
     // puis zoom à travers le logo vers le site (0,8 → 1)
+    if (cell()) return doux(borne(z / 0.3));  // cellulaire : on entre d'abord dans l'écran (trop petit pour lire)
     if (z < 0.25) return 0.28 * doux(z / 0.25);
     if (z < 0.55) return 0.28;
     return 0.28 + 0.72 * doux(borne((z - 0.55) / 0.25));
   }
+  const cell = () => colle.clientWidth < 700;
   function plonger(z) {
     plongee = z > 0;
     film.classList.toggle("plonge", z > 0);
@@ -482,20 +463,26 @@ footer p{margin:0 0 .6em}
     // La carte et le logo sont dans l'écran : ils grossissent avec lui. Sur cellulaire, l'écran dépasse
     // de chaque côté de la page : on ajoute de la marge pour que la carte reste visible en entier.
     // Largeur de l'écran réellement visible pendant la carte (zoom 0,28), en pixels de l'écran
-    const sc28 = 1 + (k - 1) * 0.28, vis = Math.min(w, W / sc28);
-    ecran.style.fontSize = Math.min(vis * 0.03, h * 0.055) + "px";
-    ecran.style.setProperty("--marge", Math.max(w * 0.08, (w - vis) / 2 + 14 / sc28) + "px");
+    const c = cell();
+    if (c) {  // la carte s'affiche quand l'écran remplit la page : tailles calculées pour le zoom final
+      ecran.style.fontSize = 15 / k + "px";
+      ecran.style.setProperty("--marge", (w - W / k) / 2 + 22 / k + "px");
+    } else {
+      const sc28 = 1 + (k - 1) * 0.28, vis = Math.min(w, W / sc28);
+      ecran.style.fontSize = Math.min(vis * 0.03, h * 0.055) + "px";
+      ecran.style.setProperty("--marge", Math.max(w * 0.08, (w - vis) / 2 + 14 / sc28) + "px");
+    }
     // Logo : rempli l'écran (ordinateur) ou tient en entier dans la largeur visible (cellulaire)
-    coucheL.style.backgroundSize = w <= W / sc ? "cover" : (W / sc * 0.94) + "px auto";
-    const reel = 1 - borne((z - 0.58) / 0.2);
+    coucheL.style.backgroundSize = w <= W / sc ? "cover" : (W / sc * 0.9) + "px auto";
+    const reel = 1 - borne((z - (c ? 0.08 : 0.58)) / 0.2);
     ecran.style.setProperty("--reel", reel);
     Object.assign(lueur.style, { left: x - w * 0.25 + "px", top: y - h * 0.2 + "px", width: w * 1.5 + "px", height: h * 1.65 + "px",
       opacity: borne(z / 0.12) * reel });
-    const op = borne((z - 0.05) / 0.1) * (1 - borne((z - 0.36) / 0.06));
+    const op = c ? borne((z - 0.3) / 0.08) * (1 - borne((z - 0.58) / 0.06)) : borne((z - 0.05) / 0.1) * (1 - borne((z - 0.36) / 0.06));
     coucheP.style.opacity = op;
     coucheP.classList.toggle("actif", op > 0.5);
     const f = doux(borne((z - 0.82) / 0.18));                    // on traverse le logo : il grossit et s'efface
-    coucheL.style.opacity = borne((z - 0.38) / 0.08) * (1 - f);
+    coucheL.style.opacity = borne((z - (c ? 0.62 : 0.38)) / 0.08) * (1 - f);
     coucheL.style.transform = f > 0 ? `scale(${1 + 5 * f})` : "";
   }
   function maj() {
