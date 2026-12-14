@@ -102,7 +102,8 @@ footer p{margin:0 0 .6em}
 .film{position:relative;height:660vh;padding:0;background:#050b1c;color:#fff}
 /* Plongée finale dans l'écran du portable : la scène (film + écran) grossit jusqu'à ce que l'écran remplisse la page */
 .film-scene{position:absolute;inset:0;transform-origin:0 0}
-.film-ecran{position:absolute;opacity:0;background:#071028;border-radius:3px;overflow:hidden}
+.film-ecran{position:absolute;opacity:0;background:#071028;overflow:hidden;clip-path:polygon(2.4% .3%,97.5% .8%,100% 100%,0 100%)}
+/* L'écran est vu un peu en perspective : plus large en bas qu'en haut (coins mesurés sur la dernière image) */
 .film-ecran>div{position:absolute;inset:0;opacity:0}
 .ecran-partenaire{display:grid;place-content:center;text-align:center;padding:0 var(--marge,8%)}
 .ecran-partenaire.actif{pointer-events:auto}
@@ -419,7 +420,7 @@ footer p{margin:0 0 .6em}
   // La carte « Devenir partenaire » quitte le film pour s'afficher dans l'écran
   const carteP = film.querySelector(".pop-partenaire");
   coucheP.innerHTML = carteP.innerHTML; carteP.remove(); pops = pops.filter(el => el !== carteP);
-  const ECRAN = { x: 415 / 1280, y: 220 / 720, w: 455 / 1280, h: 263 / 720 };  // écran dans l'image (1280 × 720)
+  const ECRAN = { x: 413 / 1280, y: 219.5 / 720, w: 459 / 1280, h: 264.5 / 720 };  // cadre de l'écran dans l'image (1280 × 720), mesuré au pixel
   const borne = x => Math.min(1, Math.max(0, x));
   const doux = x => x * x * (3 - 2 * x);
   function zoom(z) {  // 0 → 1 : on s'approche un peu (carte lisible), pause, puis plongée complète
