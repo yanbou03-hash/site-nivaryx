@@ -27,17 +27,17 @@
 <link rel="icon" href="images/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Russo+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--nuit:#0a1633;--nuit2:#0f2049;--or:#d4a84b;--or2:#f1d38a;--bg:light-dark(#f7f4ee,#0a1633);--ink:light-dark(#14213d,#eef1f8);--doux:light-dark(#4a5672,#b6c0d8);--carte:light-dark(#ffffff,#10224f);--trait:light-dark(#e3ddd0,#22356a);--titre:"Cormorant Garamond",Garamond,Georgia,serif}
+:root{color-scheme:light dark;--nuit:#0a1633;--nuit2:#0f2049;--or:#d4a84b;--or2:#f1d38a;--bg:light-dark(#f7f4ee,#0a1633);--ink:light-dark(#14213d,#eef1f8);--doux:light-dark(#4a5672,#b6c0d8);--carte:light-dark(#ffffff,#10224f);--trait:light-dark(#e3ddd0,#22356a);--titre:"Russo One",Inter,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:var(--titre);font-weight:600;line-height:1.05;margin:0 0 .45em;letter-spacing:-.01em;text-wrap:balance}
-h1{font-size:clamp(40px,5.6vw,68px)}h2{font-size:clamp(34px,4.2vw,52px)}h3{font-size:23px;line-height:1.2}
-h1 em,h2 em{font-style:italic;background:linear-gradient(100deg,#f6e2a8 0%,#d4a84b 55%,#f1d38a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1,h2,h3{font-family:var(--titre);font-weight:400;line-height:1.12;margin:0 0 .45em;letter-spacing:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.8vw,58px)}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}
+h1 em,h2 em{font-style:normal;background:linear-gradient(100deg,#f6e2a8 0%,#d4a84b 55%,#f1d38a 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 p{margin:0 0 1em;max-width:64ch;text-wrap:pretty}
 a{color:inherit}
 .in{max-width:1240px;margin:0 auto;padding:0 24px}
@@ -67,7 +67,7 @@ section{padding:110px 0}
 .carte h3{color:var(--ink)}
 .etapes{counter-reset:e;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:28px;margin:44px 0 0;padding:0;list-style:none}
 .etapes li{counter-increment:e;border-top:1px solid rgba(241,211,138,.35);padding-top:22px}
-.etapes li::before{content:"0" counter(e);font-family:var(--titre);font-style:italic;font-size:52px;color:var(--or2);display:block;line-height:1;margin-bottom:14px}
+.etapes li::before{content:"0" counter(e);font-family:var(--titre);font-size:52px;color:var(--or2);display:block;line-height:1;margin-bottom:14px}
 .etapes p{color:var(--doux);margin:0}
 .bande{background:radial-gradient(90% 120% at 80% 0%,#13285c 0%,var(--nuit) 60%);color:#fff}
 .bande p,.bande li{color:#cdd6ea}
@@ -82,12 +82,12 @@ ul.coches li::before{content:"";position:absolute;left:4px;top:22px;width:12px;h
 .confiance ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
 .confiance li{padding:34px 24px;text-align:center;border-left:1px solid rgba(241,211,138,.14)}
 .confiance li:first-child{border-left:0}
-.confiance b{display:block;font-family:var(--titre);font-weight:600;font-size:42px;line-height:1;color:var(--or2);margin-bottom:8px}
+.confiance b{display:block;font-family:var(--titre);font-weight:400;font-size:40px;line-height:1;color:var(--or2);margin-bottom:8px}
 .confiance span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#aeb8d0}
 .contact{text-align:center}
 .contact .surtitre{justify-content:center}
 .contact p{margin-inline:auto}
-.courriel{font-family:var(--titre);font-style:italic;font-size:clamp(32px,5vw,54px);color:var(--or);text-decoration:none;word-break:break-word;border-bottom:1px solid transparent;transition:border-color .3s}
+.courriel{font-family:var(--titre);font-size:clamp(32px,5vw,54px);color:var(--or);text-decoration:none;word-break:break-word;border-bottom:1px solid transparent;transition:border-color .3s}
 .courriel:hover{border-color:var(--or)}
 footer{background:#071028;color:#aeb8d0;font-size:14px;padding:44px 0}
 footer .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
@@ -102,28 +102,29 @@ footer p{margin:0 0 .6em}
 .film{position:relative;height:660vh;padding:0;background:#050b1c;color:#fff}
 /* Plongée finale dans l'écran du portable : la scène (film + écran) grossit jusqu'à ce que l'écran remplisse la page */
 .film-scene{position:absolute;inset:0;transform-origin:0 0}
-.film-ecran{position:absolute;opacity:0;background:#071028;border-radius:3px;pointer-events:none}
-.film-couche{position:absolute;opacity:0;translate:-50% -50%;text-align:center;pointer-events:none}
-.film-couche.actif{pointer-events:auto}
-.film-partenaire .surtitre{justify-content:center;font-size:.78em;margin-bottom:.8em}
-.film-partenaire h2{font-size:2.3em;margin:0 0 .35em;color:#fff}
-.film-partenaire p{color:#d8dff0;font-size:1em;margin:0 auto 1.3em;max-width:30em}
-.film-partenaire .btn{font-size:.95em}
-.film-logo img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
+.film-ecran{position:absolute;opacity:0;background:#071028;border-radius:3px;overflow:hidden}
+.film-ecran>div{position:absolute;inset:0;opacity:0}
+.ecran-partenaire{display:grid;place-content:center;text-align:center;padding:0 var(--marge,8%)}
+.ecran-partenaire.actif{pointer-events:auto}
+.ecran-partenaire .surtitre{justify-content:center;font-size:.72em;margin-bottom:.7em}
+.ecran-partenaire h2{font-size:2.1em;margin:0 0 .35em;color:#fff}
+.ecran-partenaire p{color:#d8dff0;font-size:1em;margin:0 auto 1.1em;max-width:30em}
+.ecran-partenaire .btn{font-size:.95em;min-height:0;height:auto;padding:.7em 1.4em;justify-self:center}
+.ecran-logo{background:#0a1633 url(images/nivaryx_logo.png) center/cover no-repeat}
 .film.plonge .pop,.film.plonge .defiler{opacity:0!important;pointer-events:none}
 .film-colle{position:sticky;top:var(--entete,64px);height:calc(100vh - var(--entete,64px));height:calc(100svh - var(--entete,64px));overflow:hidden}
 .film-fond,.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 .film-video{opacity:0;transition:opacity .6s}.film.video-ok .film-video{opacity:1}
-.film-voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,11,28,.85) 0%,rgba(5,11,28,.4) 42%,rgba(5,11,28,0) 68%),linear-gradient(0deg,rgba(5,11,28,.65),rgba(5,11,28,0) 35%)}
+.film-voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,11,28,.85) 0%,rgba(5,11,28,.4) 42%,rgba(5,11,28,0) 68%),linear-gradient(0deg,rgba(5,11,28,.65),rgba(5,11,28,0) 35%)}
 .pop{position:absolute;opacity:0;transform:scale(.6) translateY(30px);transition:opacity .45s ease,transform .6s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
 .pop.vu{opacity:1;transform:none;pointer-events:auto}
 .pop-intro{left:max(24px,calc((100% - 1240px)/2 + 24px));top:50%;translate:0 -50%;max-width:600px;transform:translateY(30px);text-shadow:0 2px 24px rgba(0,0,0,.45)}
 .pop-intro.vu{transform:none}
 .pop-intro p{color:#d8dff0;font-size:19px}
-.pop-phrase h2{font-size:clamp(36px,4.6vw,60px)}
+.pop-phrase h2{font-size:clamp(30px,3.9vw,50px)}
 .pop-carte{right:max(24px,calc((100% - 1240px)/2 + 24px));bottom:12%;width:min(440px,calc(100% - 48px));background:rgba(10,22,51,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(241,211,138,.45);border-radius:20px;padding:30px 30px 26px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
 .pop-carte .surtitre{margin-bottom:12px}
-.pop-carte h2{font-size:clamp(32px,3.4vw,42px);margin-bottom:.3em}
+.pop-carte h2{font-size:clamp(26px,2.8vw,34px);margin-bottom:.3em}
 .pop-carte p{color:#d8dff0;margin-bottom:20px}
 .defiler{position:absolute;left:50%;bottom:22px;translate:-50% 0;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#cdd6ea;transition:opacity .4s}
 .defiler::after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--or2),transparent);animation:glisse 1.6s infinite}
@@ -140,11 +141,11 @@ footer p{margin:0 0 .6em}
   .film{height:610vh}
   .film-voile{background:linear-gradient(0deg,rgba(5,11,28,.92) 0%,rgba(5,11,28,.55) 38%,rgba(5,11,28,0) 62%)}
   .pop-intro{left:20px;right:20px;top:auto;bottom:64px;translate:none;max-width:none}
-  .pop-intro h1{font-size:clamp(34px,9.5vw,44px)}
+  .pop-intro h1{font-size:clamp(28px,8vw,38px)}
   .pop-intro p{font-size:16px;margin-bottom:0}
   .pop-intro .actions{margin-top:20px}
   .pop-intro .btn{flex:1 1 auto;padding:0 18px}
-  .pop-phrase h2{font-size:clamp(30px,8.5vw,40px)}
+  .pop-phrase h2{font-size:clamp(26px,7.2vw,34px)}
   .pop-carte{left:16px;right:16px;bottom:20px;width:auto;padding:22px 22px 20px;border-radius:18px}
   .pop-carte h2{font-size:30px}
   .pop-carte p{font-size:15px;margin-bottom:16px}
@@ -162,7 +163,7 @@ footer p{margin:0 0 .6em}
 .film.statique .film-colle{position:relative;top:0;height:auto;min-height:70vh;padding:48px 24px;display:grid;gap:20px;align-content:end}
 .film.statique .pop{position:relative;inset:auto;translate:none;opacity:1;transform:none;pointer-events:auto;width:auto;max-width:600px}
 .film.statique .pop-phrase{display:none}
-.film.statique .defiler,.film.statique .film-couche{display:none}
+.film.statique .defiler{display:none}
 @media(prefers-reduced-motion:reduce){.pop,.film-video{transition:none}.defiler::after{animation:none}}
 </style>
 </head>
@@ -188,12 +189,11 @@ footer p{margin:0 0 .6em}
     <img class="film-fond" src="images/film-affiche.jpg" width="1600" height="900" alt="Hall d'accueil Nivaryx : la réceptionniste salue derrière un comptoir de marbre, devant le logo doré sur un mur bleu nuit">
     <div class="film-scene">
       <canvas class="film-video" aria-hidden="true"></canvas>
-      <div class="film-ecran" aria-hidden="true"></div>
+      <!-- Dans l'écran du portable : la carte « Devenir partenaire », puis le logo de Sara pendant la plongée -->
+      <div class="film-ecran"><div class="ecran-partenaire"></div><div class="ecran-logo" role="img" aria-label="Logo Nivaryx"></div></div>
     </div>
     <div class="film-voile"></div>
-    <!-- Dans l'écran du portable : la carte « Devenir partenaire », puis le logo de Sara pendant la plongée -->
-    <div class="film-couche film-partenaire"></div>
-    <div class="film-couche film-logo" aria-hidden="true"><img src="images/nivaryx_logo.png" width="1774" height="887" alt=""></div>
+
 
     <div class="pop pop-intro" data-de="0" data-a="5.5">
       <div class="surtitre">Agence de vente · Québec</div>
@@ -414,7 +414,7 @@ footer p{margin:0 0 .6em}
   // puis le logo apparaît et la caméra plonge dans l'écran jusqu'à ce qu'il remplisse la page.
   const FIN_FILM = 0.72;
   const scene = film.querySelector(".film-scene"), ecran = film.querySelector(".film-ecran");
-  const coucheP = film.querySelector(".film-partenaire"), coucheL = film.querySelector(".film-logo");
+  const coucheP = film.querySelector(".ecran-partenaire"), coucheL = film.querySelector(".ecran-logo");
   const voile = film.querySelector(".film-voile"), colle = film.querySelector(".film-colle");
   // La carte « Devenir partenaire » quitte le film pour s'afficher dans l'écran
   const carteP = film.querySelector(".pop-partenaire");
@@ -441,14 +441,18 @@ footer p{margin:0 0 .6em}
     const cx = x + w / 2, cy = y + h / 2;
     const tx = cx + (W / 2 - cx) * e - cx * sc, ty = cy + (H / 2 - cy) * e - cy * sc;
     scene.style.transform = z > 0 ? `translate(${tx}px,${ty}px) scale(${sc})` : "";
-    // Les couches restent hors du zoom : elles suivent le centre de l'écran avec une taille lisible
-    const larg = Math.min(w * sc, W), haut = Math.min(h * sc, H), mx = cx + (W / 2 - cx) * e, my = cy + (H / 2 - cy) * e;
+    // La carte et le logo sont dans l'écran : ils grossissent avec lui. Sur cellulaire, l'écran dépasse
+    // de chaque côté de la page : on ajoute de la marge pour que la carte reste visible en entier.
+    // Largeur de l'écran réellement visible pendant la carte (zoom 0,28), en pixels de l'écran
+    const sc28 = 1 + (k - 1) * 0.28, vis = Math.min(w, W / sc28);
+    ecran.style.fontSize = Math.min(vis * 0.03, h * 0.055) + "px";
+    ecran.style.setProperty("--marge", Math.max(w * 0.08, (w - vis) / 2 + 14 / sc28) + "px");
+    // Logo : rempli l'écran (ordinateur) ou tient en entier dans la largeur visible (cellulaire)
+    coucheL.style.backgroundSize = w <= W / sc ? "cover" : (W / sc * 0.94) + "px auto";
     const op = borne((z - 0.06) / 0.12) * (1 - borne((z - 0.5) / 0.08));
-    Object.assign(coucheP.style, { left: mx + "px", top: my + "px", width: larg * 0.9 + "px", opacity: op,
-      fontSize: Math.min(larg * 0.032, haut * 0.055, 17) + "px" });
+    coucheP.style.opacity = op;
     coucheP.classList.toggle("actif", op > 0.5);
-    Object.assign(coucheL.style, { left: mx + "px", top: my + "px", width: Math.min(larg * 0.92, haut * 1.7) + "px",
-      opacity: borne((z - 0.56) / 0.14) });
+    coucheL.style.opacity = borne((z - 0.5) / 0.12);
   }
   function maj() {
     const p = progres(), pf = borne(p / FIN_FILM), z = borne((p - FIN_FILM) / (1 - FIN_FILM));
