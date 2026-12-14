@@ -239,7 +239,7 @@ footer p{margin:0 0 .6em}
   </div>
 </section>
 
-<section class="confiance" aria-label="Nos engagements">
+<section class="confiance" id="chiffres" aria-label="Nos engagements">
   <ul>
     <li><b>0 $</b><span>Salaire et coût fixe</span></li>
     <li><b>100 %</b><span>Rémunération au résultat</span></li>
@@ -431,6 +431,27 @@ footer p{margin:0 0 .6em}
   // La carte « Devenir partenaire » quitte le film pour s'afficher dans l'écran
   const carteP = film.querySelector(".pop-partenaire");
   coucheP.innerHTML = carteP.innerHTML; carteP.remove(); pops = pops.filter(el => el !== carteP);
+  // Le bouton de l'écran fait défiler tranquillement la suite (logo, plongée) jusqu'aux chiffres plus bas
+  const btnP = coucheP.querySelector(".btn");
+  btnP.href = "#chiffres";
+  btnP.addEventListener("click", ev => {
+    ev.preventDefault();
+    const chiffres = document.getElementById("chiffres");
+    const depart = scrollY, cibleY = chiffres.getBoundingClientRect().top + scrollY - innerHeight * 0.3;
+    const duree = 6500, t0 = performance.now(), html = document.documentElement;
+    html.style.scrollBehavior = "auto";
+    const lisse = x => (1 - Math.cos(Math.PI * x)) / 2;  // départ et arrivée en douceur, vitesse régulière au milieu
+    let arret = false;
+    const stop = () => { arret = true; };
+    addEventListener("wheel", stop, { once: true, passive: true });
+    addEventListener("touchstart", stop, { once: true, passive: true });
+    (function pas(t) {
+      const x = Math.min(1, (t - t0) / duree);
+      if (arret) { html.style.scrollBehavior = ""; return; }
+      scrollTo(0, depart + (cibleY - depart) * lisse(x));
+      if (x < 1) requestAnimationFrame(pas); else html.style.scrollBehavior = "";
+    })(t0);
+  });
   const ECRAN = { x: 413 / 1280, y: 219.5 / 720, w: 459 / 1280, h: 264.5 / 720 };  // cadre de l'écran dans l'image (1280 × 720), mesuré au pixel
   const borne = x => Math.min(1, Math.max(0, x));
   const doux = x => x * x * (3 - 2 * x);
