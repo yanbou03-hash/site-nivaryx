@@ -120,6 +120,7 @@ footer p{margin:0 0 .6em}
 .ecran-partenaire p{color:#d8dff0;font-size:1em;margin:0 auto 1.1em;max-width:30em}
 .ecran-partenaire .btn{font-size:.95em;min-height:0;height:auto;padding:.7em 1.4em;justify-self:center}
 .ecran-logo{background:#0a1633 url(images/logo-ecran.webp) center/cover no-repeat;transform-origin:50% 38%}
+.ecran-logo.vertical{background:#000a1d url(images/logo-ecran-m.webp) center/auto 100% no-repeat;transform-origin:50% 44%}
 .film.plonge .pop,.film.plonge .defiler{opacity:0!important;pointer-events:none}
 .film-colle{position:sticky;top:var(--entete,64px);height:calc(100vh - var(--entete,64px));height:calc(100svh - var(--entete,64px));overflow:hidden}
 .film-fond,.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
@@ -473,7 +474,9 @@ footer p{margin:0 0 .6em}
       ecran.style.setProperty("--marge", Math.max(w * 0.08, (w - vis) / 2 + 14 / sc28) + "px");
     }
     // Logo : rempli l'écran (ordinateur) ou tient en entier dans la largeur visible (cellulaire)
-    coucheL.style.backgroundSize = w <= W / sc ? "cover" : (W / sc * 0.9) + "px auto";
+    // Logo : ordinateur = logo d'origine qui remplit l'écran ; cellulaire = version verticale (logo-ecran-m.webp)
+    coucheL.classList.toggle("vertical", c);
+    coucheL.style.backgroundSize = c ? Math.min(W / k, (H / k) * 0.5625) + "px auto" : "";  // tient en entier dans le téléphone
     const reel = 1 - borne((z - (c ? 0.08 : 0.58)) / 0.2);
     ecran.style.setProperty("--reel", reel);
     Object.assign(lueur.style, { left: x - w * 0.25 + "px", top: y - h * 0.2 + "px", width: w * 1.5 + "px", height: h * 1.65 + "px",
