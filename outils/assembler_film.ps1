@@ -1,16 +1,17 @@
-# Assemble les plans (videos/plans/plan1.mp4, plan2.mp4, plan3.mp4 s'il existe) en videos/film-nivaryx.mp4,
+﻿# Assemble les plans (videos/plans/plan1.mp4, plan2.mp4, plan3.mp4 s'il existe) en videos/film-nivaryx.mp4,
 # avec un fondu de 0,5 s entre chaque plan, puis régénère les images du site (images_film.ps1).
 # Plan 1 coupé à 8 s : on arrête avant le mur blanc (choix de Yan, 13 déc.).
 $ff = "C:\Users\yanbo\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.1-full_build\bin\ffmpeg.exe"
 $racine = Split-Path $PSScriptRoot
 $p = Join-Path $racine "videos\plans"
-$durees = @{ 1 = 8.0; 2 = 10.0; 3 = 10.0 }   # longueur gardée de chaque plan
+$debuts = @{ 1 = 0.0; 2 = 3.0; 3 = 0.0 }    # début gardé de chaque plan (plan 2 : on saute le couloir et le mur, direct aux vendeurs)
+$durees = @{ 1 = 8.0; 2 = 7.0; 3 = 10.0 }   # longueur gardée de chaque plan
 $fondu = 0.5
 $plans = 1..3 | Where-Object { Test-Path (Join-Path $p "plan$_.mp4") }
 $entrees = @(); $filtre = ""; $i = 0
 foreach ($n in $plans) {
   $entrees += "-i", (Join-Path $p "plan$n.mp4")
-  $filtre += "[$i`:v]trim=0:$($durees[$n]),setpts=PTS-STARTPTS,scale=1280:720,setsar=1,fps=24[p$i];"
+  $filtre += "[$i`:v]trim=$($debuts[$n]):$($debuts[$n] + $durees[$n]),setpts=PTS-STARTPTS,scale=1280:720,setsar=1,fps=24[p$i];"
   $i++
 }
 $prec = "p0"; $decalage = 0.0

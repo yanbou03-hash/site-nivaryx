@@ -169,18 +169,18 @@ footer p{margin:0 0 .6em}
       </div>
     </div>
 
-    <div class="pop pop-intro pop-phrase" data-de="6" data-a="9.6" aria-hidden="true">
+    <div class="pop pop-intro pop-phrase" data-de="5.6" data-a="7.4" aria-hidden="true">
       <h2>Chaque vendeur maîtrise votre produit <em>avant son premier appel.</em></h2>
     </div>
 
-    <div class="pop pop-carte" data-de="10.6" data-a="14.3">
+    <div class="pop pop-carte" data-de="8.2" data-a="11.6">
       <div class="surtitre">Carrières</div>
       <h2>Devenir vendeur</h2>
       <p>Travaillez à distance, selon votre horaire, avec les produits d'entreprises sérieuses. Formation complète et commission claire dès le départ.</p>
       <a class="btn" href="https://discord.gg/fBDGTCRT3R" target="_blank" rel="noopener">Postuler maintenant</a>
     </div>
 
-    <div class="pop pop-carte" data-de="14.7" data-a="fin">
+    <div class="pop pop-carte" data-de="12" data-a="fin">
       <div class="surtitre">Entreprises</div>
       <h2>Devenir partenaire Nivaryx</h2>
       <p>Une équipe de vente dédiée à votre offre, des rapports chiffrés, et une commission versée seulement après le paiement de votre client.</p>
@@ -377,7 +377,7 @@ footer p{margin:0 0 .6em}
   function maj() {
     const p = progres();
     // Les cartes sont réglées en secondes du film (15 images par seconde) ; « fin » = jusqu'au bout.
-    const duree = n > 1 ? (n - 1) / 15 : 17.5, t = p * duree;
+    const duree = n > 1 ? (n - 1) / 15 : 14.5, t = p * duree;
     for (const el of pops) {
       const a = el.dataset.a === "fin" ? Infinity : +el.dataset.a;
       el.classList.toggle("vu", t >= +el.dataset.de && t < a);
