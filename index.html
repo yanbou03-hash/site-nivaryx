@@ -401,6 +401,9 @@ footer p{margin:0 0 .6em}
   fetch("images/film/compte.txt").then(r => r.ok ? r.text() : Promise.reject()).then(t => {
     n = parseInt(t, 10); if (!(n > 1)) return;
     taille();
+    // Grands écrans d'ordinateur : images 1920 × 1080 ; cellulaire : 960 px ; sinon 1280 px
+    const pixels = innerWidth * Math.min(devicePixelRatio || 1, 2);
+    const dossier = mobile ? "film-m" : pixels >= 1500 && !(navigator.connection && /2g|3g/.test(navigator.connection.effectiveType || "")) ? "film-hd" : "film";
     const ordre = [0, n - 1];  // la dernière image (portable ouvert) d'abord : l'écran bleu s'y aligne
     for (let pas = 8; pas >= 1; pas = pas >> 1) for (let i = 0; i < n; i += pas) if (!ordre.includes(i)) ordre.push(i);
     let suivant = 0;
@@ -415,7 +418,7 @@ footer p{margin:0 0 .6em}
         charger();
       };
       im.onerror = charger;
-      im.src = `images/${mobile ? "film-m" : "film"}/f${String(i + 1).padStart(4, "0")}.webp`;
+      im.src = `images/${dossier}/f${String(i + 1).padStart(4, "0")}.webp`;
       imgs[i] = im;
     };
     for (let k = 0; k < 6; k++) charger();  // 6 téléchargements en parallèle
