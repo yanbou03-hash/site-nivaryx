@@ -429,7 +429,7 @@ footer p{margin:0 0 .6em}
     const course = film.offsetHeight - film.querySelector(".film-colle").offsetHeight;
     return Math.min(1, Math.max(0, -haut / course));
   }
-  // Après le film, on défile encore : l'écran du portable s'allume avec la carte « Devenir partenaire »,
+  // Après le film, on défile encore : l'écran du portable s'allume sur notre logo, puis la carte « Devenir partenaire »,
   // puis le logo apparaît et la caméra plonge dans l'écran jusqu'à ce qu'il remplisse la page.
   const FIN_FILM = 0.62;
   const scene = film.querySelector(".film-scene"), ecran = film.querySelector(".film-ecran");
@@ -446,8 +446,8 @@ footer p{margin:0 0 .6em}
     // puis zoom à travers le logo vers le site (0,8 → 1)
     if (cell()) return doux(borne(z / 0.3));  // cellulaire : on entre d'abord dans l'écran (trop petit pour lire)
     if (z < 0.25) return 0.28 * doux(z / 0.25);
-    if (z < 0.55) return 0.28;
-    return 0.28 + 0.72 * doux(borne((z - 0.55) / 0.25));
+    if (z < 0.62) return 0.28;
+    return 0.28 + 0.72 * doux(borne((z - 0.62) / 0.23));
   }
   const cell = () => colle.clientWidth < 700;
   function plonger(z) {
@@ -483,16 +483,20 @@ footer p{margin:0 0 .6em}
     // Logo : ordinateur = logo d'origine qui remplit l'écran ; cellulaire = version verticale (logo-ecran-m.webp)
     coucheL.classList.toggle("vertical", c);
     coucheL.style.backgroundSize = c ? Math.min(W / k, (H / k) * 0.5625) + "px auto" : "";  // tient en entier dans le téléphone
-    const reel = 1 - borne((z - (c ? 0.08 : 0.58)) / 0.2);
+    const reel = 1 - borne((z - (c ? 0.08 : 0.62)) / 0.2);
     ecran.style.setProperty("--reel", reel);
     Object.assign(lueur.style, { left: x - w * 0.25 + "px", top: y - h * 0.2 + "px", width: w * 1.5 + "px", height: h * 1.65 + "px",
       opacity: borne(z / 0.12) * reel });
-    const op = c ? borne((z - 0.2) / 0.1) * (1 - borne((z - 0.54) / 0.06)) : borne((z - 0.05) / 0.1) * (1 - borne((z - 0.35) / 0.06));
+    // 1) Le portable s'allume sur notre logo (comme un écran de démarrage), 2) puis « Devenir partenaire »,
+    // 3) la caméra plonge et on traverse la carte vers le site.
+    const allume = borne((z - 0.04) / 0.08);
+    coucheL.style.opacity = allume * (1 - borne((z - (c ? 0.45 : 0.33)) / 0.06));
+    coucheL.style.transform = `scale(${0.94 + 0.06 * doux(borne((z - 0.04) / 0.16))})`;  // léger « démarrage »
+    const f = doux(borne((z - (c ? 0.82 : 0.64)) / (c ? 0.14 : 0.12)));   // on traverse la carte
+    const op = borne((z - (c ? 0.52 : 0.4)) / 0.08) * (1 - f);
     coucheP.style.opacity = op;
+    coucheP.style.transform = f > 0 ? `scale(${1 + 0.8 * f})` : "";
     coucheP.classList.toggle("actif", op > 0.5);
-    const f = doux(borne((z - 0.82) / 0.18));                    // on traverse le logo : il grossit et s'efface
-    coucheL.style.opacity = borne((z - (c ? 0.6 : 0.41)) / 0.08) * (1 - f);  // le logo arrive quand la carte est partie
-    coucheL.style.transform = f > 0 ? `scale(${1 + 5 * f})` : "";
   }
   let pCible = 0, pLisse = -1, visible = true;
   function maj(p = pLisse) {
