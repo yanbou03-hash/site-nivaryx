@@ -99,14 +99,17 @@ footer p{margin:0 0 .6em}
 @media(prefers-reduced-motion:reduce){.js .revele{opacity:1;transform:none;transition:none}}
 @media(max-width:820px){nav a{padding:10px 8px}section{padding:80px 0}}
 /* ---- Film POV qui avance avec le défilement ---- */
-.film{position:relative;height:580vh;padding:0;background:#050b1c;color:#fff}
+.film{position:relative;height:660vh;padding:0;background:#050b1c;color:#fff}
 /* Plongée finale dans l'écran du portable : la scène (film + écran) grossit jusqu'à ce que l'écran remplisse la page */
 .film-scene{position:absolute;inset:0;transform-origin:0 0}
 .film-ecran{position:absolute;opacity:0;background:#071028;border-radius:3px;pointer-events:none}
-.film-texte{position:absolute;opacity:0;translate:-50% -50%;text-align:center;pointer-events:none}
-.film-texte b{font-family:inherit;color:var(--or2);letter-spacing:.32em;font-weight:700}
-.film-texte span{display:block;color:#cdd6ea;letter-spacing:.06em;margin-top:.5em;font-size:.62em}
-.film-texte i{display:block;font-style:normal;color:#cdd6ea;opacity:.7;font-size:.22em;letter-spacing:.24em;text-transform:uppercase;margin-top:2.4em}
+.film-couche{position:absolute;opacity:0;translate:-50% -50%;text-align:center;pointer-events:none}
+.film-couche.actif{pointer-events:auto}
+.film-partenaire .surtitre{justify-content:center;font-size:.78em;margin-bottom:.8em}
+.film-partenaire h2{font-size:2.3em;margin:0 0 .35em;color:#fff}
+.film-partenaire p{color:#d8dff0;font-size:1em;margin:0 auto 1.3em;max-width:30em}
+.film-partenaire .btn{font-size:.95em}
+.film-logo img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 72%,transparent 100%)}
 .film.plonge .pop,.film.plonge .defiler{opacity:0!important;pointer-events:none}
 .film-colle{position:sticky;top:var(--entete,64px);height:calc(100vh - var(--entete,64px));height:calc(100svh - var(--entete,64px));overflow:hidden}
 .film-fond,.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
@@ -134,7 +137,7 @@ footer p{margin:0 0 .6em}
   nav{gap:0;flex-wrap:nowrap}nav a{padding:8px 6px;font-size:12.5px;letter-spacing:0;white-space:nowrap}
   nav a[href="#fonctionnement"]{display:none}
   @media(max-width:400px){nav a[href="#entreprises"]{display:none}nav a{padding:8px 9px;font-size:13px}}
-  .film{height:530vh}
+  .film{height:610vh}
   .film-voile{background:linear-gradient(0deg,rgba(5,11,28,.92) 0%,rgba(5,11,28,.55) 38%,rgba(5,11,28,0) 62%)}
   .pop-intro{left:20px;right:20px;top:auto;bottom:64px;translate:none;max-width:none}
   .pop-intro h1{font-size:clamp(34px,9.5vw,44px)}
@@ -159,7 +162,7 @@ footer p{margin:0 0 .6em}
 .film.statique .film-colle{position:relative;top:0;height:auto;min-height:70vh;padding:48px 24px;display:grid;gap:20px;align-content:end}
 .film.statique .pop{position:relative;inset:auto;translate:none;opacity:1;transform:none;pointer-events:auto;width:auto;max-width:600px}
 .film.statique .pop-phrase{display:none}
-.film.statique .defiler,.film.statique .film-texte{display:none}
+.film.statique .defiler,.film.statique .film-couche{display:none}
 @media(prefers-reduced-motion:reduce){.pop,.film-video{transition:none}.defiler::after{animation:none}}
 </style>
 </head>
@@ -188,7 +191,9 @@ footer p{margin:0 0 .6em}
       <div class="film-ecran" aria-hidden="true"></div>
     </div>
     <div class="film-voile"></div>
-    <div class="film-texte" aria-hidden="true"><b>NIVARYX</b><span>Votre force de vente, payée au résultat</span><i>Défiler</i></div>
+    <!-- Dans l'écran du portable : la carte « Devenir partenaire », puis le logo de Sara pendant la plongée -->
+    <div class="film-couche film-partenaire"></div>
+    <div class="film-couche film-logo" aria-hidden="true"><img src="images/nivaryx_logo.png" width="1774" height="887" alt=""></div>
 
     <div class="pop pop-intro" data-de="0" data-a="5.5">
       <div class="surtitre">Agence de vente · Québec</div>
@@ -211,7 +216,7 @@ footer p{margin:0 0 .6em}
       <a class="btn" href="https://discord.gg/fBDGTCRT3R" target="_blank" rel="noopener">Postuler maintenant</a>
     </div>
 
-    <div class="pop pop-carte" data-de="22" data-a="fin">
+    <div class="pop pop-carte pop-partenaire" data-de="22" data-a="fin">
       <div class="surtitre">Entreprises</div>
       <h2>Devenir partenaire Nivaryx</h2>
       <p>Une équipe de vente dédiée à votre offre, des rapports chiffrés, et une commission versée seulement après le paiement de votre client.</p>
@@ -346,7 +351,7 @@ footer p{margin:0 0 .6em}
   const film = document.querySelector(".film");
   const fond = film.querySelector(".film-fond");
   const v = film.querySelector(".film-video");
-  const pops = [...film.querySelectorAll(".pop")];
+  let pops = [...film.querySelectorAll(".pop")];
   const mobile = matchMedia("(max-width: 760px)").matches;
   const leger = matchMedia("(prefers-reduced-motion: reduce)").matches
     || (navigator.connection && navigator.connection.saveData);
@@ -405,31 +410,45 @@ footer p{margin:0 0 .6em}
     const course = film.offsetHeight - film.querySelector(".film-colle").offsetHeight;
     return Math.min(1, Math.max(0, -haut / course));
   }
-  // Les derniers 20 % du défilement servent à plonger dans l'écran du portable (dernière image du film).
-  const FIN_FILM = 0.8;
-  const scene = film.querySelector(".film-scene"), ecran = film.querySelector(".film-ecran"), texte = film.querySelector(".film-texte");
+  // Après le film, on défile encore : l'écran du portable s'allume avec la carte « Devenir partenaire »,
+  // puis le logo apparaît et la caméra plonge dans l'écran jusqu'à ce qu'il remplisse la page.
+  const FIN_FILM = 0.72;
+  const scene = film.querySelector(".film-scene"), ecran = film.querySelector(".film-ecran");
+  const coucheP = film.querySelector(".film-partenaire"), coucheL = film.querySelector(".film-logo");
   const voile = film.querySelector(".film-voile"), colle = film.querySelector(".film-colle");
+  // La carte « Devenir partenaire » quitte le film pour s'afficher dans l'écran
+  const carteP = film.querySelector(".pop-partenaire");
+  coucheP.innerHTML = carteP.innerHTML; carteP.remove(); pops = pops.filter(el => el !== carteP);
   const ECRAN = { x: 415 / 1280, y: 220 / 720, w: 455 / 1280, h: 263 / 720 };  // écran dans l'image (1280 × 720)
   const borne = x => Math.min(1, Math.max(0, x));
   const doux = x => x * x * (3 - 2 * x);
+  function zoom(z) {  // 0 → 1 : on s'approche un peu (carte lisible), pause, puis plongée complète
+    if (z < 0.3) return 0.28 * doux(z / 0.3);
+    if (z < 0.55) return 0.28;
+    return 0.28 + 0.72 * doux(borne((z - 0.55) / 0.45));
+  }
   function plonger(z) {
     film.classList.toggle("plonge", z > 0);
-    if (!videoOk) { scene.style.transform = ""; ecran.style.opacity = texte.style.opacity = 0; return; }
+    if (!videoOk) { scene.style.transform = ""; ecran.style.opacity = coucheP.style.opacity = coucheL.style.opacity = 0; return; }
     const W = colle.clientWidth, H = colle.clientHeight;
     const s = Math.max(W / 1280, H / 720), ox = (W - 1280 * s) / 2, oy = (H - 720 * s) / 2;
     const x = ox + ECRAN.x * 1280 * s, y = oy + ECRAN.y * 720 * s, w = ECRAN.w * 1280 * s, h = ECRAN.h * 720 * s;
     Object.assign(ecran.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
-    ecran.style.opacity = texte.style.opacity = borne(z / 0.3);  // l'écran s'allume aux couleurs de Nivaryx
-    voile.style.opacity = 1 - borne(z / 0.3);
-    const e = doux(borne((z - 0.15) / 0.85));                     // puis la caméra plonge dedans
+    ecran.style.opacity = borne(z / 0.12);                       // l'écran blanc s'allume en bleu Nivaryx
+    voile.style.opacity = 1 - borne(z / 0.2);
+    const e = zoom(z);
     const k = Math.max(W / w, H / h) * 1.03, sc = 1 + (k - 1) * e;
     const cx = x + w / 2, cy = y + h / 2;
     const tx = cx + (W / 2 - cx) * e - cx * sc, ty = cy + (H / 2 - cy) * e - cy * sc;
     scene.style.transform = z > 0 ? `translate(${tx}px,${ty}px) scale(${sc})` : "";
-    // Le texte reste hors du zoom : il suit le centre de l'écran et garde une taille lisible
-    const larg = Math.min(w * sc, W) * 0.9;
-    Object.assign(texte.style, { left: (cx + (W / 2 - cx) * e) + "px", top: (cy + (H / 2 - cy) * e) + "px", width: larg + "px",
-      fontSize: Math.min(w * sc * 0.06, W * 0.075, 80) + "px" });
+    // Les couches restent hors du zoom : elles suivent le centre de l'écran avec une taille lisible
+    const larg = Math.min(w * sc, W), haut = Math.min(h * sc, H), mx = cx + (W / 2 - cx) * e, my = cy + (H / 2 - cy) * e;
+    const op = borne((z - 0.06) / 0.12) * (1 - borne((z - 0.5) / 0.08));
+    Object.assign(coucheP.style, { left: mx + "px", top: my + "px", width: larg * 0.9 + "px", opacity: op,
+      fontSize: Math.min(larg * 0.032, haut * 0.055, 17) + "px" });
+    coucheP.classList.toggle("actif", op > 0.5);
+    Object.assign(coucheL.style, { left: mx + "px", top: my + "px", width: Math.min(larg * 0.92, haut * 1.7) + "px",
+      opacity: borne((z - 0.56) / 0.14) });
   }
   function maj() {
     const p = progres(), pf = borne(p / FIN_FILM), z = borne((p - FIN_FILM) / (1 - FIN_FILM));
