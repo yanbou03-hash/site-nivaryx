@@ -6,6 +6,12 @@ $dest = Join-Path $racine "images\film"
 if (Test-Path $dest) { Get-ChildItem $dest -Filter *.webp | Remove-Item }
 New-Item -ItemType Directory -Force $dest | Out-Null
 & $ff -v error -y -i (Join-Path $racine "videos\film-nivaryx.mp4") -vf "fps=15,scale=1280:-2" -c:v libwebp -quality 70 -compression_level 6 (Join-Path $dest "f%04d.webp")
+# Version cellulaire : images plus petites (960 px de large, environ deux fois plus légères)
+$destM = Join-Path $racine "images\film-m"
+if (Test-Path $destM) { Get-ChildItem $destM -Filter *.webp | Remove-Item }
+New-Item -ItemType Directory -Force $destM | Out-Null
+& $ff -v error -y -i (Join-Path $racine "videos\film-nivaryx.mp4") -vf "fps=15,scale=960:-2" -c:v libwebp -quality 62 -compression_level 6 (Join-Path $destM "f%04d.webp")
+"cellulaire : $([math]::Round(((Get-ChildItem $destM -Filter *.webp | Measure-Object Length -Sum).Sum)/1MB,1)) Mo"
 $n = (Get-ChildItem $dest -Filter *.webp).Count
 Set-Content (Join-Path $dest "compte.txt") $n -NoNewline -Encoding ascii
 "$n images, $([math]::Round(((Get-ChildItem $dest -Filter *.webp | Measure-Object Length -Sum).Sum)/1MB,1)) Mo"
