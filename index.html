@@ -104,7 +104,7 @@ footer p{margin:0 0 .6em}
 .film-scene{position:absolute;inset:0;transform-origin:0 0}
 .film-ecran{position:absolute;opacity:0;background:radial-gradient(ellipse 85% 75% at 50% 42%,#13285c 0%,#0a1838 55%,#071028 100%);overflow:hidden;clip-path:polygon(2.4% .3%,97.5% .8%,100% 100%,0 100%)}
 /* L'écran est vu un peu en perspective : plus large en bas qu'en haut (coins mesurés sur la dernière image) */
-.film-ecran>div{position:absolute;inset:0;opacity:0;pointer-events:none;filter:blur(calc(var(--reel,1) * .45px)) saturate(.92)}
+.film-ecran>div{position:absolute;inset:0;opacity:0;pointer-events:none}
 /* Effets « vrai écran » : reflet de la fenêtre, coins plus sombres, ombre du cadre. Ils s'effacent pendant la plongée. */
 /* Lueur bleue de l'écran allumé sur le cadre et le clavier */
 .film-lueur{position:absolute;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(70,110,210,.32),rgba(70,110,210,.12) 60%,transparent)}
@@ -122,7 +122,7 @@ footer p{margin:0 0 .6em}
 .ecran-logo{background:#0a1633 url(images/logo-ecran.webp) center/cover no-repeat;transform-origin:50% 38%}
 .ecran-logo.vertical{background:#000a1d url(images/logo-ecran-m.webp) center/auto 100% no-repeat;transform-origin:50% 44%}
 .film.plonge .pop,.film.plonge .defiler{opacity:0!important;pointer-events:none}
-.film-colle{position:sticky;top:var(--entete,64px);height:calc(100vh - var(--entete,64px));height:calc(100svh - var(--entete,64px));overflow:hidden}
+.film-colle{contain:layout paint;position:sticky;top:var(--entete,64px);height:calc(100vh - var(--entete,64px));height:calc(100svh - var(--entete,64px));overflow:hidden}
 .film-fond,.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 .film-video{opacity:0;transition:opacity .6s}.film.video-ok .film-video{opacity:1}
 .film-voile{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(5,11,28,.85) 0%,rgba(5,11,28,.4) 42%,rgba(5,11,28,0) 68%),linear-gradient(0deg,rgba(5,11,28,.65),rgba(5,11,28,0) 35%)}
@@ -149,6 +149,8 @@ footer p{margin:0 0 .6em}
   nav a[href="#fonctionnement"]{display:none}
   @media(max-width:400px){nav a[href="#entreprises"]{display:none}nav a{padding:8px 9px;font-size:13px}}
   .film{height:720vh}
+  header{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,22,51,.97)}
+  .pop-carte{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(10,22,51,.9)}
   .film-voile{background:linear-gradient(0deg,rgba(5,11,28,.92) 0%,rgba(5,11,28,.55) 38%,rgba(5,11,28,0) 62%)}
   .pop-intro{left:20px;right:20px;top:auto;bottom:64px;translate:none;max-width:none}
   .pop-intro h1{font-size:clamp(28px,8vw,38px)}
@@ -380,7 +382,7 @@ footer p{margin:0 0 .6em}
   const imgs = [];
   let videoOk = false, cible = 0, actuel = 0, dessinee = -1, n = 0, plongee = false;
   function taille() {
-    const r = { width: v.offsetWidth, height: v.offsetHeight }, d = Math.min(devicePixelRatio || 1, 2);  // sans le zoom de la plongée
+    const r = { width: v.offsetWidth, height: v.offsetHeight }, d = Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2);  // sans le zoom de la plongée
     v.width = Math.round(r.width * d); v.height = Math.round(r.height * d); dessinee = -1;
   }
   function proche(i) {  // image chargée la plus proche de i
@@ -407,8 +409,9 @@ footer p{margin:0 0 .6em}
       const i = ordre[suivant++], im = new Image();
       im.decoding = "async";
       im.onload = () => {
-        if (!videoOk && i === 0) { videoOk = true; film.classList.add("video-ok"); maj(); }
+        if (!videoOk && i === 0) { videoOk = true; film.classList.add("video-ok"); maj(pCible); }
         if (Math.abs(i - Math.round(actuel)) < 8) dessinee = -1;
+        if (i === n - 1 && pLisse >= 0) maj();  // la dernière image arrive : la plongée peut s'aligner
         charger();
       };
       im.onerror = charger;
@@ -481,15 +484,16 @@ footer p{margin:0 0 .6em}
     ecran.style.setProperty("--reel", reel);
     Object.assign(lueur.style, { left: x - w * 0.25 + "px", top: y - h * 0.2 + "px", width: w * 1.5 + "px", height: h * 1.65 + "px",
       opacity: borne(z / 0.12) * reel });
-    const op = c ? borne((z - 0.3) / 0.08) * (1 - borne((z - 0.58) / 0.06)) : borne((z - 0.05) / 0.1) * (1 - borne((z - 0.36) / 0.06));
+    const op = c ? borne((z - 0.2) / 0.1) * (1 - borne((z - 0.54) / 0.06)) : borne((z - 0.05) / 0.1) * (1 - borne((z - 0.35) / 0.06));
     coucheP.style.opacity = op;
     coucheP.classList.toggle("actif", op > 0.5);
     const f = doux(borne((z - 0.82) / 0.18));                    // on traverse le logo : il grossit et s'efface
-    coucheL.style.opacity = borne((z - (c ? 0.62 : 0.38)) / 0.08) * (1 - f);
+    coucheL.style.opacity = borne((z - (c ? 0.6 : 0.41)) / 0.08) * (1 - f);  // le logo arrive quand la carte est partie
     coucheL.style.transform = f > 0 ? `scale(${1 + 5 * f})` : "";
   }
-  function maj() {
-    const p = progres(), pf = borne(p / FIN_FILM), z = borne((p - FIN_FILM) / (1 - FIN_FILM));
+  let pCible = 0, pLisse = -1, visible = true;
+  function maj(p = pLisse) {
+    const pf = borne(p / FIN_FILM), z = borne((p - FIN_FILM) / (1 - FIN_FILM));
     // Les cartes sont réglées en secondes du film (15 images par seconde) ; « fin » = jusqu'au bout.
     const duree = n > 1 ? (n - 1) / 15 : 14.5, t = pf * duree;
     for (const el of pops) {
@@ -497,22 +501,30 @@ footer p{margin:0 0 .6em}
       el.classList.toggle("vu", t >= +el.dataset.de && t < a);
     }
     film.classList.toggle("plus-loin", p > 0.03);
-    if (videoOk) cible = z > 0 ? n - 1 : pf * (n - 1);
+    if (videoOk) cible = z > 0 ? n - 1 : Math.round(pf * (n - 1));
     else fond.style.transform = `scale(${1 + pf * 0.35}) translateX(${-pf * 8}%)`; // marche simulée sur l'image
     plonger(z);
   }
   // Avance douce du film vers la position du défilement
   (function boucle() {
-    if (videoOk) {
-      actuel = plongee ? n - 1 : actuel + (cible - actuel) * 0.15;  // pendant la plongée : toujours la dernière image
+    if (visible) {
+      // la position suit le défilement en douceur (roulette de souris = petits sauts lissés)
+      const ecart = pCible - pLisse;
+      if (pLisse < 0 || Math.abs(ecart) < 0.00005) { if (pLisse !== pCible) { pLisse = pCible; maj(); } }
+      else { pLisse += ecart * (mobile ? 0.3 : 0.16); maj(); }
+    }
+    if (videoOk && visible) {
+      actuel = cible;
       const i = Math.round(actuel);
       if (i !== dessinee) dessiner(i);
     }
     requestAnimationFrame(boucle);
   })();
-  addEventListener("scroll", maj, { passive: true });
-  addEventListener("resize", () => { fixerEntete(); if (n) taille(); maj(); });
-  maj();
+  addEventListener("scroll", () => { pCible = progres(); }, { passive: true });
+  addEventListener("resize", () => { fixerEntete(); if (n) taille(); pCible = progres(); dessinee = -1; maj(pCible); });
+  // Le film ne travaille que lorsqu'il est à l'écran : le reste du site défile plus léger
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) { pCible = progres(); dessinee = -1; } }).observe(film);
+  pCible = progres(); maj(pCible);
 })();
 </script>
 </body>

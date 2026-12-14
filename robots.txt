@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /index-v2-threejs.html
+
+Sitemap: https://nivaryx.com/sitemap.xml
