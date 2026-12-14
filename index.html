@@ -99,7 +99,15 @@ footer p{margin:0 0 .6em}
 @media(prefers-reduced-motion:reduce){.js .revele{opacity:1;transform:none;transition:none}}
 @media(max-width:820px){nav a{padding:10px 8px}section{padding:80px 0}}
 /* ---- Film POV qui avance avec le défilement ---- */
-.film{position:relative;height:460vh;padding:0;background:#050b1c;color:#fff}
+.film{position:relative;height:580vh;padding:0;background:#050b1c;color:#fff}
+/* Plongée finale dans l'écran du portable : la scène (film + écran) grossit jusqu'à ce que l'écran remplisse la page */
+.film-scene{position:absolute;inset:0;transform-origin:0 0}
+.film-ecran{position:absolute;opacity:0;background:#071028;border-radius:3px;pointer-events:none}
+.film-texte{position:absolute;opacity:0;translate:-50% -50%;text-align:center;pointer-events:none}
+.film-texte b{font-family:inherit;color:var(--or2);letter-spacing:.32em;font-weight:700}
+.film-texte span{display:block;color:#cdd6ea;letter-spacing:.06em;margin-top:.5em;font-size:.62em}
+.film-texte i{display:block;font-style:normal;color:#cdd6ea;opacity:.7;font-size:.22em;letter-spacing:.24em;text-transform:uppercase;margin-top:2.4em}
+.film.plonge .pop,.film.plonge .defiler{opacity:0!important;pointer-events:none}
 .film-colle{position:sticky;top:var(--entete,64px);height:calc(100vh - var(--entete,64px));height:calc(100svh - var(--entete,64px));overflow:hidden}
 .film-fond,.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
 .film-video{opacity:0;transition:opacity .6s}.film.video-ok .film-video{opacity:1}
@@ -126,7 +134,7 @@ footer p{margin:0 0 .6em}
   nav{gap:0;flex-wrap:nowrap}nav a{padding:8px 6px;font-size:12.5px;letter-spacing:0;white-space:nowrap}
   nav a[href="#fonctionnement"]{display:none}
   @media(max-width:400px){nav a[href="#entreprises"]{display:none}nav a{padding:8px 9px;font-size:13px}}
-  .film{height:420vh}
+  .film{height:530vh}
   .film-voile{background:linear-gradient(0deg,rgba(5,11,28,.92) 0%,rgba(5,11,28,.55) 38%,rgba(5,11,28,0) 62%)}
   .pop-intro{left:20px;right:20px;top:auto;bottom:64px;translate:none;max-width:none}
   .pop-intro h1{font-size:clamp(34px,9.5vw,44px)}
@@ -151,7 +159,7 @@ footer p{margin:0 0 .6em}
 .film.statique .film-colle{position:relative;top:0;height:auto;min-height:70vh;padding:48px 24px;display:grid;gap:20px;align-content:end}
 .film.statique .pop{position:relative;inset:auto;translate:none;opacity:1;transform:none;pointer-events:auto;width:auto;max-width:600px}
 .film.statique .pop-phrase{display:none}
-.film.statique .defiler{display:none}
+.film.statique .defiler,.film.statique .film-texte{display:none}
 @media(prefers-reduced-motion:reduce){.pop,.film-video{transition:none}.defiler::after{animation:none}}
 </style>
 </head>
@@ -175,8 +183,12 @@ footer p{margin:0 0 .6em}
 <section class="film" id="accueil" aria-label="Visite des bureaux Nivaryx">
   <div class="film-colle">
     <img class="film-fond" src="images/film-affiche.jpg" width="1600" height="900" alt="Hall d'accueil Nivaryx : la réceptionniste salue derrière un comptoir de marbre, devant le logo doré sur un mur bleu nuit">
-    <canvas class="film-video" aria-hidden="true"></canvas>
+    <div class="film-scene">
+      <canvas class="film-video" aria-hidden="true"></canvas>
+      <div class="film-ecran" aria-hidden="true"></div>
+    </div>
     <div class="film-voile"></div>
+    <div class="film-texte" aria-hidden="true"><b>NIVARYX</b><span>Votre force de vente, payée au résultat</span><i>Défiler</i></div>
 
     <div class="pop pop-intro" data-de="0" data-a="5.5">
       <div class="surtitre">Agence de vente · Québec</div>
@@ -350,7 +362,7 @@ footer p{margin:0 0 .6em}
   const imgs = [];
   let videoOk = false, cible = 0, actuel = 0, dessinee = -1, n = 0;
   function taille() {
-    const r = v.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    const r = { width: v.offsetWidth, height: v.offsetHeight }, d = Math.min(devicePixelRatio || 1, 2);  // sans le zoom de la plongée
     v.width = Math.round(r.width * d); v.height = Math.round(r.height * d); dessinee = -1;
   }
   function proche(i) {  // image chargée la plus proche de i
@@ -393,17 +405,44 @@ footer p{margin:0 0 .6em}
     const course = film.offsetHeight - film.querySelector(".film-colle").offsetHeight;
     return Math.min(1, Math.max(0, -haut / course));
   }
+  // Les derniers 20 % du défilement servent à plonger dans l'écran du portable (dernière image du film).
+  const FIN_FILM = 0.8;
+  const scene = film.querySelector(".film-scene"), ecran = film.querySelector(".film-ecran"), texte = film.querySelector(".film-texte");
+  const voile = film.querySelector(".film-voile"), colle = film.querySelector(".film-colle");
+  const ECRAN = { x: 415 / 1280, y: 220 / 720, w: 455 / 1280, h: 263 / 720 };  // écran dans l'image (1280 × 720)
+  const borne = x => Math.min(1, Math.max(0, x));
+  const doux = x => x * x * (3 - 2 * x);
+  function plonger(z) {
+    film.classList.toggle("plonge", z > 0);
+    if (!videoOk) { scene.style.transform = ""; ecran.style.opacity = texte.style.opacity = 0; return; }
+    const W = colle.clientWidth, H = colle.clientHeight;
+    const s = Math.max(W / 1280, H / 720), ox = (W - 1280 * s) / 2, oy = (H - 720 * s) / 2;
+    const x = ox + ECRAN.x * 1280 * s, y = oy + ECRAN.y * 720 * s, w = ECRAN.w * 1280 * s, h = ECRAN.h * 720 * s;
+    Object.assign(ecran.style, { left: x + "px", top: y + "px", width: w + "px", height: h + "px" });
+    ecran.style.opacity = texte.style.opacity = borne(z / 0.3);  // l'écran s'allume aux couleurs de Nivaryx
+    voile.style.opacity = 1 - borne(z / 0.3);
+    const e = doux(borne((z - 0.15) / 0.85));                     // puis la caméra plonge dedans
+    const k = Math.max(W / w, H / h) * 1.03, sc = 1 + (k - 1) * e;
+    const cx = x + w / 2, cy = y + h / 2;
+    const tx = cx + (W / 2 - cx) * e - cx * sc, ty = cy + (H / 2 - cy) * e - cy * sc;
+    scene.style.transform = z > 0 ? `translate(${tx}px,${ty}px) scale(${sc})` : "";
+    // Le texte reste hors du zoom : il suit le centre de l'écran et garde une taille lisible
+    const larg = Math.min(w * sc, W) * 0.9;
+    Object.assign(texte.style, { left: (cx + (W / 2 - cx) * e) + "px", top: (cy + (H / 2 - cy) * e) + "px", width: larg + "px",
+      fontSize: Math.min(w * sc * 0.06, W * 0.075, 80) + "px" });
+  }
   function maj() {
-    const p = progres();
+    const p = progres(), pf = borne(p / FIN_FILM), z = borne((p - FIN_FILM) / (1 - FIN_FILM));
     // Les cartes sont réglées en secondes du film (15 images par seconde) ; « fin » = jusqu'au bout.
-    const duree = n > 1 ? (n - 1) / 15 : 14.5, t = p * duree;
+    const duree = n > 1 ? (n - 1) / 15 : 14.5, t = pf * duree;
     for (const el of pops) {
       const a = el.dataset.a === "fin" ? Infinity : +el.dataset.a;
       el.classList.toggle("vu", t >= +el.dataset.de && t < a);
     }
     film.classList.toggle("plus-loin", p > 0.03);
-    if (videoOk) cible = p * (n - 1);
-    else fond.style.transform = `scale(${1 + p * 0.35}) translateX(${-p * 8}%)`; // marche simulée sur l'image
+    if (videoOk) cible = pf * (n - 1);
+    else fond.style.transform = `scale(${1 + pf * 0.35}) translateX(${-pf * 8}%)`; // marche simulée sur l'image
+    plonger(z);
   }
   // Avance douce du film vers la position du défilement
   (function boucle() {
