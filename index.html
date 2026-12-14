@@ -102,16 +102,24 @@ footer p{margin:0 0 .6em}
 .film{position:relative;height:780vh;padding:0;background:#050b1c;color:#fff}
 /* Plongée finale dans l'écran du portable : la scène (film + écran) grossit jusqu'à ce que l'écran remplisse la page */
 .film-scene{position:absolute;inset:0;transform-origin:0 0}
-.film-ecran{position:absolute;opacity:0;background:#071028;overflow:hidden;clip-path:polygon(2.4% .3%,97.5% .8%,100% 100%,0 100%)}
+.film-ecran{position:absolute;opacity:0;background:radial-gradient(ellipse 85% 75% at 50% 42%,#13285c 0%,#0a1838 55%,#071028 100%);overflow:hidden;clip-path:polygon(2.4% .3%,97.5% .8%,100% 100%,0 100%)}
 /* L'écran est vu un peu en perspective : plus large en bas qu'en haut (coins mesurés sur la dernière image) */
-.film-ecran>div{position:absolute;inset:0;opacity:0}
+.film-ecran>div{position:absolute;inset:0;opacity:0;filter:blur(calc(var(--reel,1) * .45px)) saturate(.92)}
+/* Effets « vrai écran » : reflet de la fenêtre, coins plus sombres, ombre du cadre. Ils s'effacent pendant la plongée. */
+/* Lueur bleue de l'écran allumé sur le cadre et le clavier */
+.film-lueur{position:absolute;opacity:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(70,110,210,.32),rgba(70,110,210,.12) 60%,transparent)}
+.film-ecran::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--reel,1);
+  background:linear-gradient(116deg,rgba(255,236,210,.17) 0%,rgba(255,236,210,.06) 24%,transparent 40%),
+    linear-gradient(180deg,rgba(255,220,180,.07) 0%,transparent 30%),
+    radial-gradient(130% 100% at 50% 45%,transparent 58%,rgba(0,0,0,.42) 100%);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.65),inset 0 1px 14px rgba(0,0,0,.55)}
 .ecran-partenaire{display:grid;place-content:center;text-align:center;padding:0 var(--marge,8%)}
 .ecran-partenaire.actif{pointer-events:auto}
 .ecran-partenaire .surtitre{justify-content:center;font-size:.72em;margin-bottom:.7em}
 .ecran-partenaire h2{font-size:2.1em;margin:0 0 .35em;color:#fff}
 .ecran-partenaire p{color:#d8dff0;font-size:1em;margin:0 auto 1.1em;max-width:30em}
 .ecran-partenaire .btn{font-size:.95em;min-height:0;height:auto;padding:.7em 1.4em;justify-self:center}
-.ecran-logo{background:#0a1633 url(images/nivaryx_logo.png) center/cover no-repeat;transform-origin:50% 38%}
+.ecran-logo{background:#0a1633 url(images/logo-ecran.webp) center/cover no-repeat;transform-origin:50% 38%}
 .film.plonge .pop,.film.plonge .defiler{opacity:0!important;pointer-events:none}
 .film-colle{position:sticky;top:var(--entete,64px);height:calc(100vh - var(--entete,64px));height:calc(100svh - var(--entete,64px));overflow:hidden}
 .film-fond,.film-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;will-change:transform}
@@ -193,6 +201,7 @@ footer p{margin:0 0 .6em}
     <div class="film-scene">
       <canvas class="film-video" aria-hidden="true"></canvas>
       <!-- Dans l'écran du portable : la carte « Devenir partenaire », puis le logo de Sara pendant la plongée -->
+      <div class="film-lueur" aria-hidden="true"></div>
       <div class="film-ecran"><div class="ecran-partenaire"></div><div class="ecran-logo" role="img" aria-label="Logo Nivaryx"></div></div>
     </div>
     <div class="film-voile"></div>
@@ -368,7 +377,7 @@ footer p{margin:0 0 .6em}
   // que de déplacer une vidéo. On charge d'abord une image sur 8, puis on remplit les trous.
   const ctx = v.getContext("2d");
   const imgs = [];
-  let videoOk = false, cible = 0, actuel = 0, dessinee = -1, n = 0;
+  let videoOk = false, cible = 0, actuel = 0, dessinee = -1, n = 0, plongee = false;
   function taille() {
     const r = { width: v.offsetWidth, height: v.offsetHeight }, d = Math.min(devicePixelRatio || 1, 2);  // sans le zoom de la plongée
     v.width = Math.round(r.width * d); v.height = Math.round(r.height * d); dessinee = -1;
@@ -389,7 +398,7 @@ footer p{margin:0 0 .6em}
   fetch("images/film/compte.txt").then(r => r.ok ? r.text() : Promise.reject()).then(t => {
     n = parseInt(t, 10); if (!(n > 1)) return;
     taille();
-    const ordre = [];
+    const ordre = [0, n - 1];  // la dernière image (portable ouvert) d'abord : l'écran bleu s'y aligne
     for (let pas = 8; pas >= 1; pas = pas >> 1) for (let i = 0; i < n; i += pas) if (!ordre.includes(i)) ordre.push(i);
     let suivant = 0;
     const charger = () => {
@@ -417,7 +426,7 @@ footer p{margin:0 0 .6em}
   // puis le logo apparaît et la caméra plonge dans l'écran jusqu'à ce qu'il remplisse la page.
   const FIN_FILM = 0.62;
   const scene = film.querySelector(".film-scene"), ecran = film.querySelector(".film-ecran");
-  const coucheP = film.querySelector(".ecran-partenaire"), coucheL = film.querySelector(".ecran-logo");
+  const coucheP = film.querySelector(".ecran-partenaire"), coucheL = film.querySelector(".ecran-logo"), lueur = film.querySelector(".film-lueur");
   const voile = film.querySelector(".film-voile"), colle = film.querySelector(".film-colle");
   // La carte « Devenir partenaire » quitte le film pour s'afficher dans l'écran
   const carteP = film.querySelector(".pop-partenaire");
@@ -433,7 +442,10 @@ footer p{margin:0 0 .6em}
     return 0.28 + 0.72 * doux(borne((z - 0.55) / 0.25));
   }
   function plonger(z) {
+    plongee = z > 0;
     film.classList.toggle("plonge", z > 0);
+    const fin = imgs[n - 1];
+    if (videoOk && !(fin && fin.complete && fin.naturalWidth)) z = 0;  // dernière image pas encore là : on attend
     if (!videoOk) { scene.style.transform = ""; ecran.style.opacity = coucheP.style.opacity = coucheL.style.opacity = 0; return; }
     const W = colle.clientWidth, H = colle.clientHeight;
     const s = Math.max(W / 1280, H / 720), ox = (W - 1280 * s) / 2, oy = (H - 720 * s) / 2;
@@ -454,6 +466,10 @@ footer p{margin:0 0 .6em}
     ecran.style.setProperty("--marge", Math.max(w * 0.08, (w - vis) / 2 + 14 / sc28) + "px");
     // Logo : rempli l'écran (ordinateur) ou tient en entier dans la largeur visible (cellulaire)
     coucheL.style.backgroundSize = w <= W / sc ? "cover" : (W / sc * 0.94) + "px auto";
+    const reel = 1 - borne((z - 0.58) / 0.2);
+    ecran.style.setProperty("--reel", reel);
+    Object.assign(lueur.style, { left: x - w * 0.25 + "px", top: y - h * 0.2 + "px", width: w * 1.5 + "px", height: h * 1.65 + "px",
+      opacity: borne(z / 0.12) * reel });
     const op = borne((z - 0.05) / 0.1) * (1 - borne((z - 0.36) / 0.06));
     coucheP.style.opacity = op;
     coucheP.classList.toggle("actif", op > 0.5);
@@ -470,14 +486,14 @@ footer p{margin:0 0 .6em}
       el.classList.toggle("vu", t >= +el.dataset.de && t < a);
     }
     film.classList.toggle("plus-loin", p > 0.03);
-    if (videoOk) cible = pf * (n - 1);
+    if (videoOk) cible = z > 0 ? n - 1 : pf * (n - 1);
     else fond.style.transform = `scale(${1 + pf * 0.35}) translateX(${-pf * 8}%)`; // marche simulée sur l'image
     plonger(z);
   }
   // Avance douce du film vers la position du défilement
   (function boucle() {
     if (videoOk) {
-      actuel += (cible - actuel) * 0.15;
+      actuel = plongee ? n - 1 : actuel + (cible - actuel) * 0.15;  // pendant la plongée : toujours la dernière image
       const i = Math.round(actuel);
       if (i !== dessinee) dessiner(i);
     }
